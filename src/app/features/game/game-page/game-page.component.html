@@ -1,0 +1,33 @@
+<mat-toolbar class="header">
+  <div class="brand">
+    <span class="title">Камень, ножницы, бумага</span>
+    <span class="subtitle">Игра против компьютера</span>
+  </div>
+  <button mat-stroked-button (click)="openSettings()">Настройки</button>
+</mat-toolbar>
+
+<main>
+  <app-game-board
+    [items]="gameService.items"
+    [choice]="gameService.choice"
+    [computer]="gameService.choice ? (gameService.round?.computer ?? null) : null"
+    [result]="gameService.result"
+    [busy]="gameService.busy"
+    [ready]="!!gameService.round"
+    [error]="gameService.error"
+    (selected)="gameService.choose($event)"
+    (restart)="gameService.newRound()"
+  />
+
+  <app-game-assistant [items]="gameService.items" />
+  <app-game-rules [items]="gameService.items" />
+
+  <app-fair-play
+    [round]="gameService.round"
+    [revealed]="!!gameService.choice"
+    [busy]="gameService.busy"
+    [verification]="gameService.verification"
+    [verifying]="gameService.verifying"
+    (verifyRequested)="gameService.verify()"
+  />
+</main>

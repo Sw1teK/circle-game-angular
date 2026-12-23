@@ -1,0 +1,273 @@
+.table {
+  padding: 28px 32px 32px;
+  border: 1px solid #244c40;
+  border-radius: 14px;
+  background: #204e40;
+  color: #fff9e9;
+  box-shadow:
+    0 8px 0 #173c31,
+    0 12px 24px #172e2212;
+}
+
+.table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+}
+
+h1 {
+  color: #fff9e9;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.description {
+  max-width: 480px;
+  color: #c4d5ca;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.mode {
+  flex-shrink: 0;
+  color: #e6d9af;
+  font-size: 12px;
+  border: 1px solid #658576;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.duel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 28px 0;
+}
+
+.player-slot {
+  text-align: center;
+  min-width: 0;
+  width: 160px;
+}
+
+.player-label {
+  display: block;
+  font-size: 13px;
+  color: #d3dfd5;
+  margin-bottom: 10px;
+}
+
+.played-card {
+  min-height: 160px;
+  padding: 16px 10px;
+  background: #fffaf0;
+  color: #34372d;
+  border: 2px solid #e5d9bb;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 0 #152f2780;
+}
+
+.played-card strong {
+  max-width: 100%;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.played-card.empty {
+  background: #1b4538;
+  border: 1px dashed #7b9b89;
+  box-shadow: none;
+  color: #bdd1c1;
+}
+
+.card-back {
+  background: repeating-linear-gradient(45deg, #275a49, #275a49 6px, #2c6150 6px, #2c6150 8px);
+  border: 4px double #c2c7a6;
+  color: #fff5d9;
+}
+
+.waiting {
+  font-size: 14px;
+}
+
+.card-back .waiting {
+  background: #204e40;
+  padding: 8px;
+  border-radius: 3px;
+}
+
+.versus {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: #c5b989;
+  margin-top: 24px;
+}
+
+.win .player-slot:first-child .played-card,
+.lose .player-slot:last-child .played-card {
+  border-color: #e9bd57;
+  box-shadow: 0 0 0 3px #e9bd5730;
+}
+
+.hand-label {
+  color: #d3dfd5;
+  font-size: 13px;
+  border-top: 1px solid #527360;
+  padding-top: 20px;
+  margin-bottom: 14px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.choices button {
+  min-height: 108px;
+  height: auto;
+  padding: 16px 12px;
+  width: 100%;
+  border: 1px solid #d5c9ab;
+  border-bottom: 4px solid #c5b594;
+  border-radius: 9px;
+  background: #fffaf0;
+  color: #2f4639;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+
+.choice-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.choices button:not(:disabled):hover {
+  background: #f7e9c5;
+  transform: translateY(-3px);
+}
+
+.choices button:disabled {
+  background: #d6dacd;
+  color: #6a7569;
+  border-color: #bdc5b6;
+}
+
+.result {
+  text-align: center;
+  margin: 0 0 20px;
+}
+
+.result strong,
+.result span {
+  display: block;
+}
+
+.result strong {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: #f1d58a;
+}
+
+.result span {
+  color: #d3dfd5;
+  font-size: 14px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.play-again {
+  align-self: center;
+  background: #efd38a !important;
+  color: #273a2c !important;
+  min-width: 200px;
+}
+
+.error {
+  background: #ffe8df;
+  color: #792d1d;
+  padding: 14px;
+  border-radius: 6px;
+  margin-top: 18px;
+}
+
+.error button {
+  color: #792d1d;
+  margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+  .table {
+    padding: 20px 16px 24px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .table-heading {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .duel {
+    gap: 12px;
+    padding: 22px 0;
+  }
+
+  .player-slot {
+    width: 140px;
+  }
+
+  .played-card {
+    min-height: 150px;
+  }
+
+  .choices {
+    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+
+  .choices button {
+    padding: 12px 6px;
+  }
+
+  .choice-content {
+    font-size: 22px;
+  }
+
+  .played-card strong {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choices button {
+    transition: none;
+  }
+
+  .choices button:not(:disabled):hover {
+    transform: none;
+  }
+}

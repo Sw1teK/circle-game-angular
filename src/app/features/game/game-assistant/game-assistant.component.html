@@ -1,0 +1,48 @@
+<mat-card appearance="outlined" aria-labelledby="assistant-title">
+  <div class="heading">
+    <h2 id="assistant-title">Помощник по игре</h2>
+    <span>Работает локально</span>
+  </div>
+  <p class="intro">Спросите о текущих элементах, правилах или стратегии.</p>
+  @if (updated) {
+    <p class="update" role="status">
+      Набор изменился. Диалог очищен, ответы учитывают новые правила.
+    </p>
+  }
+  <div class="examples" aria-label="Примеры вопросов">
+    @for (example of examples; track example) {
+      <button mat-stroked-button (click)="ask(example)">{{ example }}</button>
+    }
+  </div>
+  <div
+    #history
+    class="history"
+    role="log"
+    aria-label="Диалог с помощником"
+    aria-live="polite"
+    aria-relevant="additions"
+    tabindex="0"
+    [class.has-messages]="messages.length > 0"
+  >
+    @for (message of messages; track $index) {
+      <div class="message" [class.user]="message.role === 'user'">
+        <strong>{{ message.role === 'user' ? 'Вы' : 'Помощник' }}</strong>
+        <p>{{ message.text }}</p>
+      </div>
+    }
+  </div>
+  <form (ngSubmit)="ask()">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Ваш вопрос</mat-label>
+      <input
+        matInput
+        name="question"
+        maxlength="500"
+        autocomplete="off"
+        [(ngModel)]="question"
+        placeholder="Например: что побеждает Камень?"
+      />
+    </mat-form-field>
+    <button mat-flat-button type="submit" [disabled]="!question.trim()">Спросить</button>
+  </form>
+</mat-card>

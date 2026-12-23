@@ -1,0 +1,78 @@
+<mat-card
+  appearance="outlined"
+  class="table"
+  aria-labelledby="game-title"
+  [class.finished]="!!result"
+>
+  <div class="table-heading">
+    <div>
+      <h1 id="game-title">{{ result ? resultText[result] : 'Сделайте ход' }}</h1>
+      <p class="description">
+        {{
+          busy
+            ? 'Компьютер готовит свой ход…'
+            : error
+              ? 'Не удалось подготовить раунд.'
+              : result
+                ? 'Можно проверить ход компьютера или сыграть ещё.'
+                : 'Ход компьютера уже закрыт. Теперь ваша очередь.'
+        }}
+      </p>
+    </div>
+    <span class="mode">Элементов: {{ items.length }}</span>
+  </div>
+  @if (error) {
+    <div class="error" role="alert">
+      <p>{{ error }}</p>
+      <button mat-stroked-button (click)="restart.emit()">Повторить</button>
+    </div>
+  }
+  <div class="duel" [class.win]="result === 'win'" [class.lose]="result === 'lose'">
+    <div class="player-slot">
+      <span class="player-label">Вы</span>
+      <div class="played-card" [class.empty]="!choice">
+        @if (choice) {
+          <strong>{{ choice }}</strong>
+        } @else {
+          <span class="waiting">Выберите<br />элемент ниже</span>
+        }
+      </div>
+    </div>
+    <span class="versus" aria-hidden="true">:</span>
+    <div class="player-slot">
+      <span class="player-label">Компьютер</span>
+      <div class="played-card" [class.card-back]="!computer">
+        @if (computer) {
+          <strong>{{ computer }}</strong>
+        } @else {
+          <span class="waiting">{{ busy ? 'Подготовка' : ready ? 'Ход закрыт' : 'Нет хода' }}</span>
+        }
+      </div>
+    </div>
+  </div>
+  @if (result) {
+    <div class="result" role="status">
+      <strong>{{ resultText[result] }}</strong>
+      <span>{{
+        result === 'draw'
+          ? 'Вы выбрали одинаковые элементы.'
+          : result === 'win'
+            ? choice + ' побеждает ' + computer + '.'
+            : computer + ' побеждает ' + choice + '.'
+      }}</span>
+      <span class="sr-only">Ваш выбор: {{ choice }}. Выбор компьютера: {{ computer }}.</span>
+    </div>
+    <button mat-flat-button class="play-again" (click)="restart.emit()">Следующий раунд</button>
+  } @else {
+    <div class="hand-label">Ваши элементы</div>
+    <div class="choices">
+      @for (item of items; track item) {
+        <button mat-stroked-button [disabled]="busy || !ready" (click)="selected.emit(item)">
+          <span class="choice-content"
+            ><span>{{ item }}</span></span
+          >
+        </button>
+      }
+    </div>
+  }
+</mat-card>

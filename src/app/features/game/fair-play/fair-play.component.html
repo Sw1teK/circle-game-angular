@@ -1,0 +1,24 @@
+<mat-card appearance="outlined" aria-labelledby="fair-title">
+  <h2 id="fair-title">Ход под печатью</h2>
+  <p>
+    Компьютер публикует HMAC до вашего выбора. После раунда можно раскрыть ключ и проверить, что ход
+    совпадает с фиксацией.
+  </p>
+  <h3>HMAC-SHA-256</h3>
+  <code>{{ busy ? 'Подготовка…' : (round?.hmac ?? 'Недоступен') }}</code>
+  @if (revealed && round) {
+    <h3>Секретный ключ (HEX)</h3>
+    <code>{{ round.key }}</code>
+    <p class="message">
+      Сообщение: <strong>{{ round.computer }}</strong> (точное название в UTF-8).
+    </p>
+    <button mat-stroked-button [disabled]="verifying" (click)="verifyRequested.emit()">
+      {{ verifying ? 'Проверка…' : 'Проверить HMAC' }}
+    </button>
+    @if (verification) {
+      <p class="verification" role="status">{{ verification }}</p>
+    }
+  } @else {
+    <p class="note">Ключ и выбор компьютера появятся после вашего хода.</p>
+  }
+</mat-card>

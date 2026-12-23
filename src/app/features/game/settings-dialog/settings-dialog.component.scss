@@ -1,0 +1,142 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: 90dvh;
+}
+
+h2[mat-dialog-title] {
+  flex-shrink: 0;
+  background: #e9eddc;
+  border-bottom: 1px solid #d7d6c6;
+}
+
+mat-dialog-content {
+  min-height: 0;
+  max-height: none;
+  flex: 1 1 auto;
+  color: #303c30;
+  padding-top: 20px !important;
+}
+
+p {
+  font-size: 14px;
+}
+
+.count-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+
+.count {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #e8ebdb;
+  color: #315e49;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.hint {
+  color: #606858;
+  margin-bottom: 20px;
+}
+
+.settings-list {
+  display: grid;
+  gap: 12px;
+}
+
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  background: #f5f3e8;
+  border: 1px solid #dedccc;
+  border-radius: 12px;
+  padding: 10px 6px;
+}
+
+.drag-handle {
+  cursor: grab;
+  padding: 4px;
+  font-size: 24px;
+  color: #75816c;
+}
+
+.row-number {
+  width: 24px;
+  color: #606858;
+  font-size: 13px;
+  text-align: center;
+}
+
+mat-form-field {
+  flex: 1;
+  min-width: 120px;
+  --mat-form-field-container-vertical-padding: 12px;
+  --mat-form-field-container-height: 48px;
+}
+
+.settings-row button {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.delete-button {
+  color: #b3261e;
+  font-size: 24px;
+}
+
+.delete-button:hover {
+  background: #fce8e6;
+}
+
+.error {
+  text-align: left;
+  flex-basis: 100%;
+  margin: 0 0 8px;
+  color: #a32020;
+  background: #fff0ef;
+  border-left: 3px solid #b3261e;
+  padding: 12px;
+  border-radius: 4px;
+}
+
+mat-dialog-actions {
+  flex-shrink: 0;
+  border-top: 1px solid #dedccc;
+  padding: 16px 24px;
+  gap: 8px;
+}
+
+.cdk-drag-preview {
+  box-sizing: border-box;
+  box-shadow: 0 6px 18px #26331e26;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.cdk-drag-animating,
+.cdk-drop-list-dragging .settings-row:not(.cdk-drag-placeholder) {
+  transition: transform 180ms ease;
+}
+
+@media (max-width: 480px) {
+  mat-form-field {
+    flex-basis: calc(100% - 70px);
+  }
+
+  .settings-row button:first-of-type {
+    margin-left: auto;
+  }
+}

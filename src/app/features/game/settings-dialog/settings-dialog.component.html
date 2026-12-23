@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>Настройки игры</h2>
+<mat-dialog-content>
+  <p>
+    Нужно нечётное количество элементов: 3, 5, 7, 9 и далее. Каждый побеждает половину остальных.
+  </p>
+  <div class="count-control">
+    <span class="count" role="status" aria-live="polite">Элементов: {{ draft.length }}</span>
+    <button mat-stroked-button (click)="addItem()">+ Добавить элемент</button>
+  </div>
+  <p class="hint">
+    Перетащите строки или используйте стрелки, чтобы изменить порядок. Можно удалить любой элемент.
+    Нечётное количество проверяется при сохранении.
+  </p>
+  <div class="settings-list" cdkDropList (cdkDropListDropped)="drop($event)">
+    @for (item of draft; track $index; let index = $index) {
+      <div class="settings-row" cdkDrag>
+        <span class="drag-handle" cdkDragHandle title="Перетащите строку" aria-hidden="true"
+          >⠿</span
+        >
+        <span class="row-number" aria-hidden="true">{{ index + 1 }}</span>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Название элемента {{ index + 1 }}</mat-label>
+          <input matInput [id]="'item-' + index" maxlength="40" [(ngModel)]="draft[index]" />
+        </mat-form-field>
+        <button
+          mat-icon-button
+          [attr.aria-label]="'Переместить ' + item + ' вверх'"
+          [disabled]="index === 0"
+          (click)="move(index, index - 1)"
+        >
+          ↑
+        </button>
+        <button
+          mat-icon-button
+          [attr.aria-label]="'Переместить ' + item + ' вниз'"
+          [disabled]="index === draft.length - 1"
+          (click)="move(index, index + 1)"
+        >
+          ↓
+        </button>
+        <button
+          mat-icon-button
+          class="delete-button"
+          [attr.aria-label]="'Удалить ' + item"
+          (click)="removeItem(index)"
+        >
+          ×
+        </button>
+      </div>
+    }
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  @if (error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+  <button mat-button mat-dialog-close>Отмена</button>
+  <button mat-flat-button (click)="save()">Сохранить</button>
+</mat-dialog-actions>

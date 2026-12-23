@@ -1,0 +1,55 @@
+mat-card {
+  padding: 24px;
+  border: 1px solid #d7d6c6;
+  border-radius: 10px;
+  background: #fffdf6;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+p {
+  margin: 10px 0 16px;
+  color: #606858;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+h3 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #72765f;
+  margin: 12px 0 6px;
+}
+
+code {
+  display: block;
+  padding: 12px;
+  background: #efede2;
+  border: 1px solid #e1decd;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: #4c5946;
+  user-select: all;
+}
+
+button {
+  align-self: start;
+  color: #315e49;
+}
+
+.note {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.verification {
+  border-left: 3px solid #8a9b70;
+  padding-left: 12px;
+  margin-bottom: 0;
+}

@@ -1,0 +1,23 @@
+<mat-card appearance="outlined" aria-labelledby="rules-title">
+  <h2 id="rules-title">Кто кого побеждает</h2>
+  <p>Каждый элемент побеждает следующие {{ half }} по кругу. Одинаковый выбор — ничья.</p>
+  <div class="rules-scroll" role="region" aria-label="Таблица правил" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Элемент</th>
+          <th scope="col">Побеждает</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of items; track item; let index = $index) {
+          <tr>
+            <th scope="row">{{ item }}</th>
+            <td>{{ beats(index) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Порядок элементов и названия можно изменить в настройках.</p>
+</mat-card>
